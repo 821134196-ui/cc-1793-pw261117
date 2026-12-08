@@ -1,0 +1,24 @@
+5. Printing statistics.
+
+=== slave_dispatch_frontend ===
+
+   Number of wires:                883
+   Number of wire bits:           1860
+   Number of public wires:          67
+   Number of public wire bits:    1026
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1322
+     $_ANDNOT_                     424
+     $_AND_                          2
+     $_DFFE_PN0P_                  426
+     $_MUX_                         73
+     $_NAND_                        10
+     $_NOR_                         14
+     $_NOT_                         14
+     $_ORNOT_                       84
+     $_OR_                         266
+     $_XNOR_                         1
+     $_XOR_                          8
+

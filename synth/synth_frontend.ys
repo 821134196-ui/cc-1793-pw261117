@@ -1,0 +1,18 @@
+#==============================================================================
+# synth_frontend.ys - yosys synthesis flow
+#
+# Goals:
+#   1. prove the RTL synthesizes to a clean gate-level netlist
+#   2. emit the gate-level netlist; latch absence is then proven by grepping
+#      it for DLATCH primitives (see Makefile target) - every storage element
+#      must be a clocked flip-flop (\$_DFF*), never a latch (\$_DLATCH*)
+#   3. emit a cell report
+#==============================================================================
+read_verilog rtl/slave_dispatch_frontend.v
+synth -top slave_dispatch_frontend
+flatten
+
+stat
+tee -o synth/cells.txt stat
+
+write_verilog -noexpr -noattr synth/slave_dispatch_frontend_gate.v
